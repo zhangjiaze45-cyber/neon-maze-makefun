@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NEON LABYRINTH — A Glowing Maze Odyssey</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+  <header>
+    <h1>NEON LABYRINTH</h1>
+    <p class="tagline">Escape the glow &middot; <b>collect the stars</b> &middot; beat the clock</p>
+  </header>
+
+  <div class="layout">
+    <!-- ===== Left: HUD ===== -->
+    <aside class="card">
+      <h2><span class="dot"></span>Mission HUD</h2>
+      <div class="stats">
+        <div class="stat"><div class="k">Level</div><div class="v cyan" id="hud-level">1</div></div>
+        <div class="stat"><div class="k">Time</div><div class="v mag" id="hud-time">0:00.0</div></div>
+        <div class="stat"><div class="k">Steps</div><div class="v" id="hud-steps">0</div></div>
+        <div class="stat"><div class="k">Stars</div><div class="v gold" id="hud-stars">0 / 0</div></div>
+      </div>
+      <div class="bar-label"><span>Path explored</span><span id="explore-pct">0%</span></div>
+      <div class="bar"><i id="explore-bar"></i></div>
+      <div class="best" id="best-line">Best on this level: <b>—</b><br>Levels cleared: <b id="cleared-count">0</b></div>
+      <div class="btnrow">
+        <button class="btn" id="btn-pause">⏸ Pause</button>
+        <button class="btn" id="btn-restart">↻ Restart</button>
+      </div>
+      <div style="height:10px"></div>
+      <button class="btn primary" id="btn-hint">✦ Reveal hint path (<span id="hint-left">3</span> left)</button>
+      <p class="hint-line" style="margin-top:14px">
+        Move with <kbd>←↑↓→</kbd> or <kbd>WASD</kbd>, swipe on touch, or use the pad.
+        Grab every <span style="color:var(--gold)">★ star</span>, snatch the
+        <span style="color:var(--gold)">golden key</span> to unlock the portal, then escape.
+      </p>
+    </aside>
+
+    <!-- ===== Center: stage ===== -->
+    <main class="card stage">
+      <div class="stage-top">
+        <span class="level-pill" id="level-pill">LEVEL 1 · 11 × 11</span>
+        <span class="mini">Par <b id="par-steps">—</b> steps · <b id="par-time">—</b></span>
+      </div>
+      <div id="board-wrap">
+        <canvas id="game" width="720" height="720"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="sheet" id="sheet"></div>
+        </div>
+      </div>
+      <div class="dpad" id="dpad" aria-label="Touch controls">
+        <span class="blank"></span><button data-dir="up" aria-label="Up">▲</button><span class="blank"></span>
+        <button data-dir="left" aria-label="Left">◀</button><button data-dir="down" aria-label="Down">▼</button><button data-dir="right" aria-label="Right">▶</button>
+        <span class="blank"></span><span class="blank"></span><span class="blank"></span>
+      </div>
+    </main>
+
+    <!-- ===== Right: settings + minimap ===== -->
+    <aside class="card">
+      <h2><span class="dot"></span>Control Deck</h2>
+      <div class="stack">
+        <div>
+          <div class="bar-label" style="margin-top:0"><span>Difficulty</span></div>
+          <div class="seg" id="diff-seg">
+            <button data-diff="easy">Easy</button>
+            <button data-diff="normal" class="on">Normal</button>
+            <button data-diff="hard">Hard</button>
+          </div>
+        </div>
+        <button class="btn primary" id="btn-new">⟡ New maze</button>
+        <div>
+          <label class="toggle">Fog of war
+            <span class="switch"><input type="checkbox" id="opt-fog"><i></i></span></label>
+          <label class="toggle">Minimap
+            <span class="switch"><input type="checkbox" id="opt-map" checked><i></i></span></label>
+          <label class="toggle">Sound FX
+            <span class="switch"><input type="checkbox" id="opt-sound" checked><i></i></span></label>
+          <label class="toggle">Trail glow
+            <span class="switch"><input type="checkbox" id="opt-trail" checked><i></i></span></label>
+        </div>
+        <div id="map-box">
+          <div class="bar-label" style="margin-top:2px"><span>Minimap</span><span id="map-size"></span></div>
+          <canvas id="minimap" width="300" height="300"></canvas>
+        </div>
+        <div class="legend">
+          <span><i style="background:#22e6ff"></i>You</span>
+          <span><i style="background:#3dffa8"></i>Portal</span>
+          <span><i style="background:#ffd166"></i>Star / key</span>
+          <span><i style="background:#ff3df2"></i>Hint path</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>Procedural mazes · Recursive-backtracker generation · Modular ES-module build</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
